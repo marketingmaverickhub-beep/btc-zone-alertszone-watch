@@ -23,6 +23,7 @@ DISCORD_TOKEN = os.environ["DISCORD_BOT_TOKEN"]
 GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 OWNER_ID = int(os.environ["DISCORD_OWNER_ID"])
+CHANNEL_ID = int(os.environ["DISCORD_CHANNEL_ID"])
 POLL_SECONDS = max(30, int(os.getenv("POLL_SECONDS", "60")))
 KRAKEN_TICKER = "https://api.kraken.com/0/public/Ticker"
 GEMINI_URL = (
@@ -143,8 +144,9 @@ def format_zones() -> str:
 
 
 async def process_message(message: discord.Message) -> None:
-    # This private first version only responds to the configured owner's DMs.
-    if message.author.bot or message.author.id != OWNER_ID or message.guild is not None:
+    # Respond only to the configured owner in the configured server channel.
+    if (message.author.bot or message.author.id != OWNER_ID or message.guild is None
+            or message.channel.id != CHANNEL_ID):
         return
     text = message.content.strip() or "Please understand my attached voice note."
     audio = None
