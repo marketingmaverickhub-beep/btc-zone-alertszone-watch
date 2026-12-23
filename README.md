@@ -6,7 +6,7 @@ The original `watcher.py` and `.github/workflows/watch.yml` continue to provide 
 
 ## Conversational assistant (first milestone)
 
-`discord_assistant.py` is an experimental, demo-safe first step. It accepts ordinary messages and audio voice-note attachments in a the configured `#general` channel, uses Gemini to understand clear requests to add/list/clear BTC price zones, stores zones in SQLite, and polls Kraken for zone-entry alerts.
+`discord_assistant.py` is an experimental, demo-safe first step. It accepts ordinary messages and audio voice-note attachments in the configured `#general` channel, uses Gemini to understand clear requests to add/list/clear BTC price zones, stores zones in SQLite, and polls Kraken for zone-entry alerts.
 
 It does not analyze a trading strategy, recommend LONG/SHORT trades, or execute trades. A voice-note attachment is not the same as a live Discord voice conversation. Live voice listening needs a maintained Discord DAVE-compatible audio receive stack and a separate compatibility test before it can be enabled.
 
