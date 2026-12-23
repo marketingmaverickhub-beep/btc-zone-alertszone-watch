@@ -191,12 +191,15 @@ async def monitor_zones() -> None:
                 for zone in zones:
                     inside = int(zone["low"] <= price <= zone["high"])
                     if inside and not zone["inside"]:
-                        user = await client.fetch_user(OWNER_ID)
-                        await user.send(
+                        channel = client.get_channel(CHANNEL_ID)
+                        if channel is None:
+                            channel = await client.fetch_channel(CHANNEL_ID)
+                        alert = (
                             f"BTC zone alert: price is {price:,.2f}, inside "
                             f"{zone['low']:,.2f}–{zone['high']:,.2f}. "
                             "This is a price alert only, not a trade instruction."
                         )
+                        await channel.send(alert)
                     db.execute("UPDATE zones SET inside=? WHERE id=?", (inside, zone["id"]))
         except Exception:
             LOG.exception("Market monitor cycle failed")
