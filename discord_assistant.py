@@ -1,4 +1,4 @@
-"""Private Discord assistant: natural-language BTC zone notes and alerts.
+"""Discord assistant: owner-only, natural-language BTC zone notes and alerts.
 
 This first milestone only watches user-defined BTC zones. It does not create
 trade recommendations or place orders. Run as one persistent process.
@@ -33,9 +33,9 @@ GEMINI_URL = (
 
 logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"))
 intents = discord.Intents.default()
-intents.dm_messages = True
-# DMs and messages that mention a bot are Discord's documented exceptions to
-# the privileged Message Content intent. This bot intentionally handles DMs only.
+intents.guild_messages = True
+intents.message_content = True  # Enable this intent in the Discord Developer Portal.
+# Message handling below is restricted to the configured #general channel and owner.
 client = discord.Client(intents=intents)
 chat_history: list[dict[str, Any]] = []
 history_lock = asyncio.Lock()
@@ -173,7 +173,7 @@ async def process_message(message: discord.Message) -> None:
                 reply = str(answer.get("reply") or "Please clarify the BTC zone or request.")
             chat_history.append({"user": text, "assistant": reply})
         except Exception:
-            LOG.exception("Could not process a private Discord message")
+            LOG.exception("Could not process a Discord message")
             reply = "I couldn’t process that safely. Please try again in a short text or voice note."
     await message.reply(reply[:1900], mention_author=False)
 
