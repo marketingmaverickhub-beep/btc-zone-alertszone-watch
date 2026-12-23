@@ -18,7 +18,7 @@ It does not analyze a trading strategy, recommend LONG/SHORT trades, or execute 
    - `DISCORD_BOT_TOKEN`: bot token from Discord Developer Portal.
    - `DISCORD_OWNER_ID`: your numeric Discord user ID.
    - `GEMINI_API_KEY`: Google AI API key.
-   - Optional: `GEMINI_MODEL` (defaults to `gemini-2.5-flash`), `ZONE_DB_PATH`, `POLL_SECONDS`.
+   - Optional: `GEMINI_MODEL` (defaults to `gemini-3.5-flash-lite`), `ZONE_DB_PATH`, `POLL_SECONDS`.
 4. Start with `python discord_assistant.py`.
 5. DM the bot a clear request such as “Watch BTC from 90,000 to 92,000 and alert me when price enters the zone.” You can attach a short voice note to a DM.
 
